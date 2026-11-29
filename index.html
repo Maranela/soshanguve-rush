@@ -9,8 +9,6 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#0f0f0f;color:#fff}
-.top{background:#6a5cff;padding:14px;text-align:center}
-.top b{font-size:20px}
 .banner{background:#000;color:#ffcc00;text-align:center;padding:10px;font-weight:900;font-size:16px}
 .card{background:#fff;color:#111;margin:14px;border-radius:18px;padding:16px}
 h2{margin:0 0 6px}
@@ -24,21 +22,35 @@ input:focus{border-color:#ffcc00}
 .grey{background:#ddd;color:#333}
 .row{display:flex;gap:10px}
 .row .btn{flex:1}
-.shop{background:#f7f7f7;border:2px solid #eee;border-radius:14px;padding:12px;margin-bottom:10px}
-.shop b{font-size:18px}
-.shop small{color:#666}
-.item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px}
-.item button{background:#ffcc00;border:none;padding:8px 14px;border-radius:8px;font-weight:900;cursor:pointer}
-.cart{background:#fffbe6;border:2px solid #ffcc00;border-radius:12px;padding:12px;margin-top:12px}
-.orderBox{background:#e8ffe8;border:2px solid #22c55e;border-radius:14px;padding:14px;margin-top:12px;color:#111}
 .hidden{display:none}
 .small{font-size:13px;color:#666;text-align:center;margin-top:8px}
 .topnav{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#6a5cff}
 .topnav button{background:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:800}
-.shop-header{display:flex;gap:10px;align-items:center}
-.shop-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;flex-shrink:0}
-.cat{font-weight:900;margin:14px 0 4px;color:#111;background:#ffcc00;display:inline-block;padding:4px 10px;border-radius:20px;font-size:13px}
-.search{margin-bottom:10px}
+/* SHOP CARDS - ONLY 3 */
+.shop-card{display:flex;gap:12px;align-items:center;background:#f7f7f7;border:2px solid #eee;border-radius:16px;padding:12px;margin-bottom:12px;cursor:pointer}
+.shop-card:active{transform:scale(0.98)}
+.shop-card img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex-shrink:0;border:1px solid #eee}
+.shop-card b{font-size:19px;display:block}
+.shop-card small{color:#666}
+.shop-card .arrow{margin-left:auto;font-size:24px}
+/* GRID - 2 PER ROW, PIC ON TOP, PRICE BELOW */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product{background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;height:110px;object-fit:cover;background:#f7f7f7}
+.product-info{padding:9px;flex:1;display:flex;flex-direction:column}
+.product-info b{font-size:14px;line-height:1.2;min-height:34px}
+.product-info .price{font-size:18px;font-weight:900;margin:6px 0 2px}
+.product-info small{color:#888;font-size:11px}
+.product-info button{background:#ffcc00;border:none;padding:9px;border-radius:9px;font-weight:900;cursor:pointer;margin-top:8px;width:100%}
+.cat{font-weight:900;margin:14px 0 6px;color:#111;background:#ffcc00;display:inline-block;padding:4px 10px;border-radius:20px;font-size:13px}
+.shop{background:#f7f7f7;border:2px solid #eee;border-radius:14px;padding:12px;margin-bottom:10px}
+.cart{background:#fffbe6;border:2px solid #ffcc00;border-radius:12px;padding:12px;margin-top:12px}
+.orderBox{background:#e8ffe8;border:2px solid #22c55e;border-radius:14px;padding:14px;margin-top:12px;color:#111}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px}
+.item button{background:#ffcc00;border:none;padding:8px 14px;border-radius:8px;font-weight:900;cursor:pointer}
+.shop-banner{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:12px;border:2px solid #eee}
+.shop-banner img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;border:1px solid #eee}
+.backBtn{background:#111;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:900;margin-bottom:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -52,36 +64,72 @@ input:focus{border-color:#ffcc00}
     <label>Your Phone Number</label><input id="regPhone" placeholder="Your Phone Number" inputmode="tel" autocomplete="tel">
     <label>Your Address / Block</label><input id="regAddress" placeholder="Your Address / Block" autocomplete="street-address">
     <label>Create a Password</label><input id="regPass" type="password" placeholder="Create a Password">
-    <p class="small" style="text-align:left">Password can be letters + numbers. Example: Thabo123. Minimum 4 characters. You can use your name or number.</p>
+    <p class="small" style="text-align:left">Password can be letters + numbers. Example: Thabo123. Minimum 4 characters.</p>
     <button class="btn yellow" onclick="createAccount()">✅ CREATE MY ACCOUNT</button><p class="small">Already have an account? Tap LOGIN above.</p>
   </div>
   <div id="loginForm" class="hidden">
     <label>Your Phone Number</label><input id="loginPhone" placeholder="Your Phone Number" inputmode="tel">
     <label>Your Password</label><input id="loginPass" type="password" placeholder="Your Password">
-    <button class="btn yellow" onclick="login()">🔓 LOGIN</button><p class="small">Forgot password? Create a new account with same number, it will replace old one.</p>
+    <button class="btn yellow" onclick="login()">🔓 LOGIN</button>
   </div><p id="authMsg" style="color:red;font-weight:700;text-align:center"></p>
 </div>
 <div id="mainPage" class="hidden">
   <div class="card"><h2 id="welcomeName">Hello 👋</h2><p class="mut" id="welcomeInfo"></p><label>Delivery Address (you can change it)</label><input id="deliveryAddress" placeholder="Your Address / Block"></div>
-  <div class="card"><h2>🏪 Choose a Shop</h2><p class="mut">Shoprite • Boxer • SPAR - Tap a shop to see items & prices. Prices are guide prices, shop confirms final total.</p>
-    <input id="searchInput" class="search" placeholder="🔍 Search item... e.g. bread, milk, rice" oninput="renderShops()">
+
+  <!-- STEP 1: ONLY 3 SHOPS -->
+  <div class="card" id="shopListCard">
+    <h2>🏪 Choose a Shop</h2><p class="mut">Tap a shop to enter it. Only these 3 shops.</p>
     <div id="shopList"></div>
   </div>
+
+  <!-- STEP 2: INSIDE ONE SHOP - GRID -->
+  <div class="card hidden" id="shopDetailCard">
+    <button class="backBtn" onclick="backToShops()">← BACK TO ALL SHOPS</button>
+    <div class="shop-banner"><img id="detailLogo" src=""><div><b id="detailName" style="font-size:19px"></b><br><small id="detailDesc" style="color:#666"></small></div></div>
+    <input id="searchInput" placeholder="🔍 Search in this shop... e.g. bread, milk" oninput="renderShopDetail()" style="margin-bottom:10px">
+    <div id="shopDetail"></div>
+  </div>
+
   <div class="card" id="cartCard"><h2>🧺 Your Basket</h2><div id="cartItems"><p class="mut">No items yet. Pick a shop above.</p></div>
     <div class="cart"><div style="display:flex;justify-content:space-between"><span>Items:</span><b id="cartCount">0</b></div><div style="display:flex;justify-content:space-between"><span>Items Price:</span><b id="cartTotal">R0</b></div><div style="display:flex;justify-content:space-between"><span>Delivery Fee:</span><b>From R30</b></div><div style="display:flex;justify-content:space-between;font-size:18px"><span>Total:</span><b id="grandTotal">R30 + items</b></div></div>
     <label>Note for driver / shop (optional)</label><input id="orderNote" placeholder="Note for driver / shop">
-    <button class="btn yellow" onclick="placeOrder()">📦 PLACE ORDER</button><p class="small">After you place order, we will send it to the driver app.</p>
+    <button class="btn yellow" onclick="placeOrder()">📦 PLACE ORDER</button>
   </div>
   <div class="card" id="lastOrderCard" style="display:none"><h2>📦 Your Last Order</h2><div id="lastOrder"></div></div>
-  <div class="card"><h2>📋 My Orders - Live Driver Feedback</h2><p class="mut">Driver updates appear here LIVE - no WhatsApp needed.</p><div id="myOrders"></div></div>
+  <div class="card"><h2>📋 My Orders - Live Driver Feedback</h2><p class="mut">Driver updates appear here LIVE.</p><div id="myOrders"></div></div>
 </div>
 <script>
 var firebaseConfig = { apiKey: "AIzaSyDVtAiDQa9QcuSCL2zj3LRiHf_1OdoUPrI", authDomain: "kasi-rush-be605.firebaseapp.com", databaseURL: "https://kasi-rush-be605-default-rtdb.firebaseio.com", projectId: "kasi-rush-be605", storageBucket: "kasi-rush-be605.firebasestorage.app", messagingSenderId: "625840827179", appId: "1:625840827179:web:a44da46fd9153355cbf36e" };
 firebase.initializeApp(firebaseConfig);
 const DRIVER_WHATSAPP = "27672739660";
-// PRICES ARE GUIDE PRICES - based on typical Soshanguve supermarket prices. Change any price here in 1 minute when shop tells you new price.
+// REAL LOGO IMAGES
+const LOGOS = {
+  shoprite: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Shoprite_logo.svg",
+  boxer: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Boxer_Superstores_logo.png",
+  spar: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Spar_logo.svg"
+};
+// FOOD PICS - by category / item name
+function picFor(name){
+  name = name.toLowerCase();
+  if(name.includes("bread")||name.includes("roll")||name.includes("scone")||name.includes("vetkoek")||name.includes("croissant")) return "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80";
+  if(name.includes("milk")||name.includes("amasi")||name.includes("yoghurt")) return "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80";
+  if(name.includes("egg")) return "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80";
+  if(name.includes("cheese")||name.includes("butter")) return "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&q=80";
+  if(name.includes("maize")||name.includes("rice")||name.includes("flour")||name.includes("sugar")||name.includes("pasta")) return "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80";
+  if(name.includes("chicken")) return "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&q=80";
+  if(name.includes("beef")||name.includes("mince")||name.includes("steak")||name.includes("lamb")||name.includes("boerewors")) return "https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&q=80";
+  if(name.includes("polony")||name.includes("vienna")) return "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80";
+  if(name.includes("potato")||name.includes("onion")||name.includes("tomato")||name.includes("cabbage")||name.includes("spinach")||name.includes("banana")||name.includes("orange")||name.includes("avocado")||name.includes("strawberr")) return "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80";
+  if(name.includes("oil")||name.includes("coffee")||name.includes("tea")||name.includes("beans")||name.includes("pilchard")||name.includes("fish")) return "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=400&q=80";
+  if(name.includes("coke")||name.includes("juice")||name.includes("oros")) return "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80";
+  if(name.includes("chip")||name.includes("biscuit")||name.includes("chocolate")||name.includes("【entity-doritos¦canonical_name=Doritos】")) return "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80";
+  if(name.includes("washing")||name.includes("toilet")||name.includes("dishwash")) return "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80";
+  if(name.includes("pampers")||name.includes("nappies")||name.includes("formula")||name.includes("baby")) return "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400&q=80";
+  if(name.includes("pie")||name.includes("ready meal")) return "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80";
+  return "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=400&q=80";
+}
 const SHOPS = [
-  { id:"shoprite", name:"Shoprite - Soshanguve", area:"Soshanguve", color:"#E31837", emoji:"🛒", desc:"Groceries • Bread • Meat • Fresh Produce", items:[
+  { id:"shoprite", name:"Shoprite", full:"Shoprite - Soshanguve", area:"Soshanguve", color:"#E31837", desc:"Groceries • Bread • Meat • Fresh Produce", logo: LOGOS.shoprite, items:[
     {cat:"Bread & Bakery", name:"White Bread - Albany 700g", price:"22"},
     {cat:"Bread & Bakery", name:"Brown Bread - Albany 700g", price:"22"},
     {cat:"Bread & Bakery", name:"Hot Dog Rolls x6", price:"28"},
@@ -120,18 +168,18 @@ const SHOPS = [
     {cat:"Pantry", name:"Coffee - Ricoffy 750g", price:"98"},
     {cat:"Pantry", name:"Baked Beans - 410g", price:"22"},
     {cat:"Pantry", name:"Tinned Fish - Pilchards 400g", price:"38"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"32"},
+    {cat:"Drinks & Snacks", name:"Coke - 2L", price:"32"},
     {cat:"Drinks & Snacks", name:"Juice - Oros 2L", price:"48"},
     {cat:"Drinks & Snacks", name:"Chips - Simba 125g", price:"28"},
     {cat:"Drinks & Snacks", name:"Biscuits - Marie 200g", price:"22"},
     {cat:"Household", name:"Washing Powder - 2kg", price:"98"},
     {cat:"Household", name:"Dishwashing Liquid - 750ml", price:"38"},
     {cat:"Household", name:"Toilet Paper - 9 Roll", price:"98"},
-    {cat:"Baby", name:"【entity-Pampers¦canonical_name=Pampers】 - Jumbo Pack", price:"285"},
+    {cat:"Baby", name:"Pampers - Jumbo Pack", price:"285"},
     {cat:"Baby", name:"Baby Formula - 800g", price:"245"},
-    {cat:"Baby", name:"Nappies - 【entity-Huggies¦canonical_name=Huggies】", price:"265"}
+    {cat:"Baby", name:"Nappies - Huggies", price:"265"}
   ]},
-  { id:"boxer", name:"Boxer - Soshanguve", area:"Soshanguve", color:"#FF6B00", emoji:"🧡", desc:"Low Prices • Bulk Deals • Meat Specials", items:[
+  { id:"boxer", name:"Boxer", full:"Boxer - Soshanguve", area:"Soshanguve", color:"#FF6B00", desc:"Low Prices • Bulk Deals • Meat Specials", logo: LOGOS.boxer, items:[
     {cat:"Bread & Bakery", name:"White Bread - 700g", price:"20"},
     {cat:"Bread & Bakery", name:"Brown Bread - 700g", price:"20"},
     {cat:"Bread & Bakery", name:"Vetkoek x4", price:"25"},
@@ -165,7 +213,7 @@ const SHOPS = [
     {cat:"Pantry", name:"Coffee - Ricoffy 750g", price:"95"},
     {cat:"Pantry", name:"Baked Beans - 410g", price:"20"},
     {cat:"Pantry", name:"Pilchards - 400g", price:"36"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"30"},
+    {cat:"Drinks & Snacks", name:"Coke - 2L", price:"30"},
     {cat:"Drinks & Snacks", name:"Juice - 2L", price:"45"},
     {cat:"Drinks & Snacks", name:"Chips - 125g", price:"26"},
     {cat:"Household", name:"Washing Powder - 2kg", price:"92"},
@@ -174,7 +222,7 @@ const SHOPS = [
     {cat:"Baby", name:"Pampers - Jumbo", price:"275"},
     {cat:"Baby", name:"Baby Formula - 800g", price:"238"}
   ]},
-  { id:"spar", name:"SPAR - Soshanguve", area:"Soshanguve", color:"#00843D", emoji:"💚", desc:"Fresh • Bakery • Butchery • Ready Meals", items:[
+  { id:"spar", name:"SPAR", full:"SPAR - Soshanguve", area:"Soshanguve", color:"#00843D", desc:"Fresh • Bakery • Butchery • Ready Meals", logo: LOGOS.spar, items:[
     {cat:"Bread & Bakery", name:"White Bread - 700g", price:"24"},
     {cat:"Bread & Bakery", name:"Brown Bread - 700g", price:"24"},
     {cat:"Bread & Bakery", name:"Fresh Rolls x6", price:"32"},
@@ -208,10 +256,10 @@ const SHOPS = [
     {cat:"Pantry", name:"Tea - Rooibos 80s", price:"72"},
     {cat:"Pantry", name:"Coffee - Jacobs 200g", price:"125"},
     {cat:"Pantry", name:"Baked Beans - 410g", price:"24"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"34"},
+    {cat:"Drinks & Snacks", name:"Coke - 2L", price:"34"},
     {cat:"Drinks & Snacks", name:"Juice - Fresh Orange 1L", price:"42"},
-    {cat:"Drinks & Snacks", name:"Chips - 【entity-Doritos¦canonical_name=Doritos】 145g", price:"38"},
-    {cat:"Drinks & Snacks", name:"Chocolate - 【entity-Cadbury¦canonical_name=Cadbury】 80g", price:"32"},
+    {cat:"Drinks & Snacks", name:"Chips - Doritos 145g", price:"38"},
+    {cat:"Drinks & Snacks", name:"Chocolate - Cadbury 80g", price:"32"},
     {cat:"Ready Meals", name:"Ready Meal - Chicken & Rice", price:"68"},
     {cat:"Ready Meals", name:"Ready Meal - Beef Stew", price:"72"},
     {cat:"Ready Meals", name:"Pie - Chicken", price:"38"},
@@ -221,32 +269,54 @@ const SHOPS = [
     {cat:"Baby", name:"Baby Food - Jar", price:"28"}
   ]}
 ];
-let currentUser = null; let cart = []; let firebaseListening = false;
+let currentUser = null; let cart = []; let firebaseListening = false; let selectedShop = null;
 function showTab(t){ document.getElementById('createForm').classList.toggle('hidden', t!=='create'); document.getElementById('loginForm').classList.toggle('hidden', t!=='login'); document.getElementById('btnCreateTab').className = t==='create' ? 'btn yellow' : 'btn grey'; document.getElementById('btnLoginTab').className = t==='login' ? 'btn yellow' : 'btn grey'; }
 function getUsers(){ return JSON.parse(localStorage.getItem('kasi_users')||'{}'); }
 function saveUsers(u){ localStorage.setItem('kasi_users', JSON.stringify(u)); }
-function createAccount(){ const name = document.getElementById('regName').value.trim(); const phone = document.getElementById('regPhone').value.trim().replace(/\s/g,''); const address = document.getElementById('regAddress').value.trim(); const pass = document.getElementById('regPass').value; if(!name || !phone || !address){ showMsg("Please fill in Name, Phone and Address"); return; } if(!pass || pass.length < 4){ showMsg("Password must be at least 4 characters. You can use letters + numbers, e.g. Thabo123"); return; } if(!/^[A-Za-z0-9@#_.\-!]+$/.test(pass)){ showMsg("Password can use letters, numbers and @ # _ . - !"); return; } let users = getUsers(); users[phone] = { name, phone, address, pass }; saveUsers(users); localStorage.setItem('kasi_current', phone); loginSuccess(users[phone]); }
+function createAccount(){ const name = document.getElementById('regName').value.trim(); const phone = document.getElementById('regPhone').value.trim().replace(/\s/g,''); const address = document.getElementById('regAddress').value.trim(); const pass = document.getElementById('regPass').value; if(!name || !phone || !address){ showMsg("Please fill in Name, Phone and Address"); return; } if(!pass || pass.length < 4){ showMsg("Password must be at least 4 characters."); return; } if(!/^[A-Za-z0-9@#_.\-!]+$/.test(pass)){ showMsg("Password can use letters, numbers and @ # _ . - !"); return; } let users = getUsers(); users[phone] = { name, phone, address, pass }; saveUsers(users); localStorage.setItem('kasi_current', phone); loginSuccess(users[phone]); }
 function showMsg(m){ document.getElementById('authMsg').innerText = m; }
 function login(){ const phone = document.getElementById('loginPhone').value.trim().replace(/\s/g,''); const pass = document.getElementById('loginPass').value; let users = getUsers(); if(!users[phone]){ showMsg("No account for this number. Tap CREATE ACCOUNT."); return; } if(users[phone].pass !== pass){ showMsg("Wrong password. Try again."); return; } localStorage.setItem('kasi_current', phone); loginSuccess(users[phone]); }
-function loginSuccess(user){ currentUser = user; document.getElementById('authPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('welcomeName').innerText = "Hello, " + user.name + " 👋"; document.getElementById('welcomeInfo').innerText = user.phone + " • " + user.address; document.getElementById('deliveryAddress').value = user.address; renderShops(); renderCart(); renderMyOrders(); listenForDriverUpdates(); }
+function loginSuccess(user){ currentUser = user; document.getElementById('authPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('welcomeName').innerText = "Hello, " + user.name + " 👋"; document.getElementById('welcomeInfo').innerText = user.phone + " • " + user.address; document.getElementById('deliveryAddress').value = user.address; renderShopList(); renderCart(); renderMyOrders(); listenForDriverUpdates(); }
 function logout(){ localStorage.removeItem('kasi_current'); location.reload(); }
-function renderShops(){
-  const q = (document.getElementById('searchInput')?.value||"").toLowerCase();
-  const el = document.getElementById('shopList');
-  el.innerHTML = SHOPS.map(s=>{
-    let items = s.items.filter(it => !q || it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q));
-    if(q && items.length===0) return "";
-    let lastCat = "";
-    let itemsHtml = items.map((it,i)=>{
-      let idx = s.items.indexOf(it);
-      let catHtml = it.cat!==lastCat ? `<div class="cat">${it.cat}</div>` : "";
-      lastCat = it.cat;
-      return `${catHtml}<div class="item"><span>${it.name}<br><small>R${it.price} • Guide price</small></span><button onclick="addToCart('${s.id}', ${idx})">+ ADD - R${it.price}</button></div>`;
-    }).join('');
-    return `<div class="shop"><div class="shop-header"><div class="shop-logo" style="background:${s.color}">${s.emoji}</div><div><b>${s.name}</b><br><small>${s.area} • ${s.desc}</small></div></div><div>${itemsHtml || "<p class='mut'>No items found</p>"}</div></div>`;
-  }).join('');
+// ONLY 3 SHOPS - BIG CARDS
+function renderShopList(){
+  document.getElementById('shopListCard').classList.remove('hidden');
+  document.getElementById('shopDetailCard').classList.add('hidden');
+  document.getElementById('shopList').innerHTML = SHOPS.map(s=>`
+    <div class="shop-card" onclick="openShop('${s.id}')">
+      <img src="${s.logo}" onerror="this.src='https://via.placeholder.com/72?text=${s.name}'" alt="${s.name}">
+      <div><b>${s.full}</b><small>${s.area} • ${s.desc}</small><br><small style="color:#111;font-weight:800">Tap to shop →</small></div>
+      <span class="arrow">›</span>
+    </div>`).join('');
 }
-function addToCart(shopId, itemIdx){ const shop = SHOPS.find(s=>s.id===shopId); const item = shop.items[itemIdx]; cart.push({ shop: shop.name, name: item.name, price: item.price }); renderCart(); }
+function openShop(id){
+  selectedShop = SHOPS.find(s=>s.id===id);
+  document.getElementById('shopListCard').classList.add('hidden');
+  document.getElementById('shopDetailCard').classList.remove('hidden');
+  document.getElementById('detailLogo').src = selectedShop.logo;
+  document.getElementById('detailName').innerText = selectedShop.full;
+  document.getElementById('detailDesc').innerText = selectedShop.desc + " • Prices are guide prices";
+  document.getElementById('searchInput').value = "";
+  renderShopDetail();
+  window.scrollTo(0, document.getElementById('shopDetailCard').offsetTop);
+}
+function backToShops(){ selectedShop = null; renderShopList(); }
+function renderShopDetail(){
+  if(!selectedShop) return;
+  const q = (document.getElementById('searchInput')?.value||"").toLowerCase();
+  let items = selectedShop.items.filter(it => !q || it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q));
+  // Group by category, but show as GRID inside each category
+  let cats = [...new Set(items.map(i=>i.cat))];
+  let html = cats.map(cat=>{
+    let catItems = items.filter(i=>i.cat===cat);
+    return `<div class="cat">${cat}</div><div class="grid">${catItems.map(it=>{
+      let idx = selectedShop.items.indexOf(it);
+      return `<div class="product"><img src="${picFor(it.name)}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x220?text=${encodeURIComponent(it.name)}'"><div class="product-info"><b>${it.name}</b><div class="price">R${it.price}</div><small>Guide price • Shop confirms</small><button onclick="addToCart('${selectedShop.id}', ${idx})">+ ADD</button></div></div>`;
+    }).join('')}</div>`;
+  }).join('');
+  document.getElementById('shopDetail').innerHTML = html || "<p class='mut'>No items found. Try another search.</p>";
+}
+function addToCart(shopId, itemIdx){ const shop = SHOPS.find(s=>s.id===shopId); const item = shop.items[itemIdx]; cart.push({ shop: shop.full, name: item.name, price: item.price }); renderCart(); }
 function renderCart(){
   const el = document.getElementById('cartItems');
   if(cart.length===0){ el.innerHTML="<p class='mut'>No items yet. Pick a shop above.</p>"; }
@@ -295,4 +365,4 @@ function renderMyOrders(){ const el = document.getElementById('myOrders'); let m
 window.onload = ()=>{ let phone = localStorage.getItem('kasi_current'); let users = getUsers(); if(phone && users[phone]) loginSuccess(users[phone]); };
 </script>
 </body>
-</html>
+  </html>
