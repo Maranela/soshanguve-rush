@@ -27,7 +27,8 @@ input:focus{border-color:#ffcc00}
 .topnav{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#6a5cff}
 .topnav button{background:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:800}
 .shop-card{display:flex;gap:12px;align-items:center;background:#f7f7f7;border:2px solid #eee;border-radius:16px;padding:12px;margin-bottom:12px;cursor:pointer}
-.shop-card img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex-shrink:0;border:1px solid #eee}
+.shop-logo{width:72px;height:72px;flex-shrink:0;background:#fff;border-radius:12px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shop-logo svg{width:64px;height:64px}
 .shop-card b{font-size:19px;display:block}
 .shop-card small{color:#666}
 .shop-card .arrow{margin-left:auto;font-size:24px}
@@ -46,7 +47,8 @@ input:focus{border-color:#ffcc00}
 .item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px}
 .item button{background:#ffcc00;border:none;padding:8px 14px;border-radius:8px;font-weight:900;cursor:pointer}
 .shop-banner{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin-bottom:12px;border:2px solid #eee}
-.shop-banner img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;border:1px solid #eee}
+.shop-banner .shop-logo{width:64px;height:64px}
+.shop-banner .shop-logo svg{width:56px;height:56px}
 .backBtn{background:#111;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:900;margin-bottom:10px;cursor:pointer}
 </style>
 </head>
@@ -74,7 +76,7 @@ input:focus{border-color:#ffcc00}
   <div class="card" id="shopListCard"><h2>🏪 Choose a Shop</h2><p class="mut">Tap a shop to enter it. Only these 3 shops.</p><div id="shopList"></div></div>
   <div class="card hidden" id="shopDetailCard">
     <button class="backBtn" onclick="backToShops()">← BACK TO ALL SHOPS</button>
-    <div class="shop-banner"><img id="detailLogo" src=""><div><b id="detailName" style="font-size:19px"></b><br><small id="detailDesc" style="color:#666"></small></div></div>
+    <div class="shop-banner"><div class="shop-logo" id="detailLogo"></div><div><b id="detailName" style="font-size:19px"></b><br><small id="detailDesc" style="color:#666"></small></div></div>
     <input id="searchInput" placeholder="🔍 Search in this shop... e.g. bread, milk" oninput="renderShopDetail()" style="margin-bottom:10px">
     <div id="shopDetail"></div>
   </div>
@@ -90,17 +92,17 @@ input:focus{border-color:#ffcc00}
 var firebaseConfig = { apiKey: "AIzaSyDVtAiDQa9QcuSCL2zj3LRiHf_1OdoUPrI", authDomain: "kasi-rush-be605.firebaseapp.com", databaseURL: "https://kasi-rush-be605-default-rtdb.firebaseio.com", projectId: "kasi-rush-be605", storageBucket: "kasi-rush-be605.firebasestorage.app", messagingSenderId: "625840827179", appId: "1:625840827179:web:a44da46fd9153355cbf36e" };
 firebase.initializeApp(firebaseConfig);
 const DRIVER_WHATSAPP = "27672739660";
-// LOGOS ARE INSIDE THE CODE - NO PNG UPLOAD NEEDED - using real logo image links
-const LOGOS = {
-  shoprite: "https://logos-world.net/wp-content/uploads/2022/05/Shoprite-Logo.png",
-  spar: "https://logos-world.net/wp-content/uploads/2020/11/Spar-Logo.png",
-  boxer: "https://www.boxer.co.za/wp-content/uploads/2023/06/Boxer-Logo.png"
-};
-// BREAD PICS ARE INSIDE THE CODE TOO - real Albany packs from web
+// LOGOS DRAWN INSIDE CODE - NO LINKS, NEVER BREAK
+function logoHTML(id){
+  if(id==="shoprite") return `<svg viewBox="0 0 100 100"><rect x="10" y="5" width="80" height="70" rx="16" fill="#D6001C"/><text x="50" y="58" font-size="52" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">S</text><text x="50" y="93" font-size="13" font-weight="900" fill="#D6001C" text-anchor="middle" font-family="Arial">SHOPRITE</text></svg>`;
+  if(id==="spar") return `<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="32" fill="none" stroke="#00843D" stroke-width="7"/><path d="M50 12 L65 42 L57 42 L70 62 L30 62 L43 42 L35 42 Z" fill="#00843D"/><rect x="12" y="72" width="76" height="20" rx="3" fill="#E31837"/><text x="50" y="87" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">SPAR</text></svg>`;
+  if(id==="boxer") return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#D6001C" stroke-width="3"/><text x="50" y="62" font-size="24" font-weight="900" fill="#D6001C" text-anchor="middle" font-family="Arial" transform="rotate(-3 50 50)">BOXER</text></svg>`;
+  return "";
+}
 function picFor(name){
   name = name.toLowerCase();
-  if(name.includes("white bread")) return "https://www.checkers.co.za/medias/10123456-1.jpg?context=bWFzdGVyfGltYWdlc3w0MDAwfGltYWdlL2pwZWd8YUdOaEwyZ3lMVGd6TkRjNE9Ua3lOekV3TXpVd01UUTROVEZpWm1GaVkyOHVhbkJufGQxMDIyYjVlMjI3YjVmOGJiNzNjZjA1MGI1Y2E1OWVlOTU2ZTJhMjI5ZjQ3MjE1NmQ2Mjk4NmNjYjI2N2I4ZDY";
-  if(name.includes("brown bread")) return "https://www.pnp.co.za/pnpstorefront/pnpstorefront/image/upload/f_auto,q_auto:best/v1/products/00000000000000123456";
+  if(name.includes("white bread")) return "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80";
+  if(name.includes("brown bread")) return "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=500&q=80";
   if(name.includes("bread")||name.includes("roll")||name.includes("scone")||name.includes("vetkoek")||name.includes("croissant")) return "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80";
   if(name.includes("milk")||name.includes("amasi")||name.includes("yoghurt")) return "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80";
   if(name.includes("egg")) return "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=500&q=80";
@@ -111,15 +113,15 @@ function picFor(name){
   if(name.includes("polony")||name.includes("vienna")) return "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=500&q=80";
   if(name.includes("potato")||name.includes("onion")||name.includes("tomato")||name.includes("cabbage")||name.includes("spinach")||name.includes("banana")||name.includes("orange")||name.includes("avocado")||name.includes("strawberr")) return "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80";
   if(name.includes("oil")||name.includes("coffee")||name.includes("tea")||name.includes("beans")||name.includes("pilchard")) return "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=500&q=80";
-  if(name.includes("【entity-coke¦canonical_name=Coke】")||name.includes("juice")||name.includes("oros")) return "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&q=80";
+  if(name.includes(" 【entity-coke¦canonical_name=Coke】")||name.includes("juice")||name.includes("oros")) return "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500&q=80";
   if(name.includes("chip")||name.includes("biscuit")||name.includes("chocolate")) return "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500&q=80";
   if(name.includes("washing")||name.includes("toilet")||name.includes("dishwash")) return "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500&q=80";
-  if(name.includes("【entity-pampers¦canonical_name=Pampers】")||name.includes("nappies")||name.includes("formula")||name.includes("baby")) return "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80";
+  if(name.includes(" 【entity-pampers¦canonical_name=Pampers】")||name.includes("nappies")||name.includes("formula")||name.includes("baby")) return "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80";
   if(name.includes("pie")||name.includes("ready meal")) return "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80";
   return "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=500&q=80";
 }
 const SHOPS = [
-  { id:"shoprite", name:"Shoprite", full:"Shoprite - Soshanguve", area:"Soshanguve", desc:"Groceries • Bread • Meat • Fresh Produce", logo: LOGOS.shoprite, items:[
+  { id:"shoprite", name:"Shoprite", full:"Shoprite - Soshanguve", area:"Soshanguve", desc:"Groceries • Bread • Meat • Fresh Produce", items:[
     {cat:"Bread & Bakery", name:"Albany White Bread - 700g", price:"18.99"},
     {cat:"Bread & Bakery", name:"Albany Brown Bread - 700g", price:"15.99"},
     {cat:"Bread & Bakery", name:"Hot Dog Rolls x6", price:"28"},
@@ -154,15 +156,15 @@ const SHOPS = [
     {cat:"Pantry", name:"Tea - Rooibos 80s", price:"68"},
     {cat:"Pantry", name:"Coffee - Ricoffy 750g", price:"98"},
     {cat:"Pantry", name:"Baked Beans - 410g", price:"22"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"32"},
+    {cat:"Drinks & Snacks", name:" 【entity-Coke¦canonical_name=Coke】 - 2L", price:"32"},
     {cat:"Drinks & Snacks", name:"Juice - Oros 2L", price:"48"},
     {cat:"Drinks & Snacks", name:"Chips - Simba 125g", price:"28"},
     {cat:"Household", name:"Washing Powder - 2kg", price:"98"},
     {cat:"Household", name:"Toilet Paper - 9 Roll", price:"98"},
-    {cat:"Baby", name:"【entity-Pampers¦canonical_name=Pampers】 - Jumbo Pack", price:"285"},
+    {cat:"Baby", name:" 【entity-Pampers¦canonical_name=Pampers】 - Jumbo Pack", price:"285"},
     {cat:"Baby", name:"Baby Formula - 800g", price:"245"}
   ]},
-  { id:"boxer", name:"Boxer", full:"Boxer - Soshanguve", area:"Soshanguve", desc:"Low Prices • Bulk Deals • Meat Specials", logo: LOGOS.boxer, items:[
+  { id:"boxer", name:"Boxer", full:"Boxer - Soshanguve", area:"Soshanguve", desc:"Low Prices • Bulk Deals • Meat Specials", items:[
     {cat:"Bread & Bakery", name:"Albany White Bread - 700g", price:"18.99"},
     {cat:"Bread & Bakery", name:"Albany Brown Bread - 700g", price:"15.99"},
     {cat:"Bread & Bakery", name:"Vetkoek x4", price:"25"},
@@ -184,11 +186,11 @@ const SHOPS = [
     {cat:"Pantry", name:"Cooking Oil - 2L", price:"85"},
     {cat:"Pantry", name:"Sugar - 2.5kg", price:"65"},
     {cat:"Pantry", name:"Coffee - Ricoffy 750g", price:"95"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"30"},
+    {cat:"Drinks & Snacks", name:" 【entity-Coke¦canonical_name=Coke】 - 2L", price:"30"},
     {cat:"Household", name:"Washing Powder - 2kg", price:"92"},
-    {cat:"Baby", name:"【entity-Pampers¦canonical_name=Pampers】 - Jumbo", price:"275"}
+    {cat:"Baby", name:" 【entity-Pampers¦canonical_name=Pampers】 - Jumbo", price:"275"}
   ]},
-  { id:"spar", name:"SPAR", full:"SPAR - Soshanguve", area:"Soshanguve", desc:"Fresh • Bakery • Butchery • Ready Meals", logo: LOGOS.spar, items:[
+  { id:"spar", name:"SPAR", full:"SPAR - Soshanguve", area:"Soshanguve", desc:"Fresh • Bakery • Butchery • Ready Meals", items:[
     {cat:"Bread & Bakery", name:"Albany White Bread - 700g", price:"18.99"},
     {cat:"Bread & Bakery", name:"Albany Brown Bread - 700g", price:"15.99"},
     {cat:"Bread & Bakery", name:"Fresh Rolls x6", price:"32"},
@@ -206,11 +208,11 @@ const SHOPS = [
     {cat:"Fresh Produce", name:"Avocado - Each", price:"22"},
     {cat:"Pantry", name:"Cooking Oil - 2L Sunflower", price:"92"},
     {cat:"Pantry", name:"Coffee - Jacobs 200g", price:"125"},
-    {cat:"Drinks & Snacks", name:"【entity-Coke¦canonical_name=Coke】 - 2L", price:"34"},
+    {cat:"Drinks & Snacks", name:" 【entity-Coke¦canonical_name=Coke】 - 2L", price:"34"},
     {cat:"Ready Meals", name:"Ready Meal - Chicken & Rice", price:"68"},
     {cat:"Ready Meals", name:"Pie - Chicken", price:"38"},
     {cat:"Household", name:"Washing Powder - 2kg", price:"102"},
-    {cat:"Baby", name:"【entity-Pampers¦canonical_name=Pampers】 - Jumbo", price:"295"}
+    {cat:"Baby", name:" Pampers - Jumbo", price:"295"}
   ]}
 ];
 let currentUser = null; let cart = []; let firebaseListening = false; let selectedShop = null;
@@ -222,8 +224,8 @@ function showMsg(m){ document.getElementById('authMsg').innerText = m; }
 function login(){ const phone = document.getElementById('loginPhone').value.trim().replace(/\s/g,''); const pass = document.getElementById('loginPass').value; let users = getUsers(); if(!users[phone]){ showMsg("No account for this number. Tap CREATE ACCOUNT."); return; } if(users[phone].pass !== pass){ showMsg("Wrong password."); return; } localStorage.setItem('kasi_current', phone); loginSuccess(users[phone]); }
 function loginSuccess(user){ currentUser = user; document.getElementById('authPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('welcomeName').innerText = "Hello, " + user.name + " 👋"; document.getElementById('welcomeInfo').innerText = user.phone + " • " + user.address; document.getElementById('deliveryAddress').value = user.address; renderShopList(); renderCart(); renderMyOrders(); listenForDriverUpdates(); }
 function logout(){ localStorage.removeItem('kasi_current'); location.reload(); }
-function renderShopList(){ document.getElementById('shopListCard').classList.remove('hidden'); document.getElementById('shopDetailCard').classList.add('hidden'); document.getElementById('shopList').innerHTML = SHOPS.map(s=>`<div class="shop-card" onclick="openShop('${s.id}')"><img src="${s.logo}" onerror="this.style.display='none'" alt="${s.name}"><div><b>${s.full}</b><small>${s.area} • ${s.desc}</small><br><small style="color:#111;font-weight:800">Tap to shop →</small></div><span class="arrow">›</span></div>`).join(''); }
-function openShop(id){ selectedShop = SHOPS.find(s=>s.id===id); document.getElementById('shopListCard').classList.add('hidden'); document.getElementById('shopDetailCard').classList.remove('hidden'); document.getElementById('detailLogo').src = selectedShop.logo; document.getElementById('detailName').innerText = selectedShop.full; document.getElementById('detailDesc').innerText = selectedShop.desc; document.getElementById('searchInput').value = ""; renderShopDetail(); window.scrollTo(0, document.getElementById('shopDetailCard').offsetTop); }
+function renderShopList(){ document.getElementById('shopListCard').classList.remove('hidden'); document.getElementById('shopDetailCard').classList.add('hidden'); document.getElementById('shopList').innerHTML = SHOPS.map(s=>`<div class="shop-card" onclick="openShop('${s.id}')"><div class="shop-logo">${logoHTML(s.id)}</div><div><b>${s.full}</b><small>${s.area} • ${s.desc}</small><br><small style="color:#111;font-weight:800">Tap to shop →</small></div><span class="arrow">›</span></div>`).join(''); }
+function openShop(id){ selectedShop = SHOPS.find(s=>s.id===id); document.getElementById('shopListCard').classList.add('hidden'); document.getElementById('shopDetailCard').classList.remove('hidden'); document.getElementById('detailLogo').innerHTML = logoHTML(selectedShop.id); document.getElementById('detailName').innerText = selectedShop.full; document.getElementById('detailDesc').innerText = selectedShop.desc; document.getElementById('searchInput').value = ""; renderShopDetail(); window.scrollTo(0, document.getElementById('shopDetailCard').offsetTop); }
 function backToShops(){ selectedShop = null; renderShopList(); }
 function renderShopDetail(){
   if(!selectedShop) return;
@@ -234,7 +236,7 @@ function renderShopDetail(){
     let catItems = items.filter(i=>i.cat===cat);
     return `<div class="cat">${cat}</div><div class="grid">${catItems.map(it=>{
       let idx = selectedShop.items.indexOf(it);
-      return `<div class="product"><img src="${picFor(it.name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80'"><div class="product-info"><b>${it.name}</b><div class="price">R${it.price}</div><small>Shop price</small><button onclick="addToCart('${selectedShop.id}', ${idx})">+ ADD</button></div></div>`;
+      return `<div class="product"><img src="${picFor(it.name)}" loading="lazy"><div class="product-info"><b>${it.name}</b><div class="price">R${it.price}</div><small>Shop price</small><button onclick="addToCart('${selectedShop.id}', ${idx})">+ ADD</button></div></div>`;
     }).join('')}</div>`;
   }).join('');
   document.getElementById('shopDetail').innerHTML = html || "<p class='mut'>No items found.</p>";
@@ -249,4 +251,4 @@ function renderMyOrders(){ const el = document.getElementById('myOrders'); let m
 window.onload = ()=>{ let phone = localStorage.getItem('kasi_current'); let users = getUsers(); if(phone && users[phone]) loginSuccess(users[phone]); };
 </script>
 </body>
-  </html>
+</html>
